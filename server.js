@@ -31,7 +31,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const port = process.env.PORT || 8080;
 const model = process.env.OPENAI_MODEL || "gpt-5.6-luna";
-const vectorStoreId = process.env.OPENAI_VECTOR_STORE_ID || "";
+const vectorStoreId = process.env.OPENAI_VECTOR_STORE_ID || "vs_6abf5e1a3a188191934a40e9712788e3";
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
@@ -202,7 +202,10 @@ app.post("/api/admin/upload", requireAdmin, upload.array("documents", 10), async
 
     for (const local of req.files) {
       const file = await openai.files.create({
-        file: fs.createReadStream(local.path),
+        file: await OpenAI.toFile(
+        fs.createReadStream(local.path),
+        local.originalname
+        ),
         purpose: "assistants"
       });
 

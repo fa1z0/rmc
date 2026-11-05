@@ -67,17 +67,80 @@
         </div>
 
         <div class="hero-visual reveal">
+          <!-- The collaboration orbit: research nodes linked around the RMC core -->
           <div class="network-sphere" aria-hidden="true">
-            <div class="sphere-ring ring-1"></div>
-            <div class="sphere-ring ring-2"></div>
-            <div class="sphere-ring ring-3"></div>
-            <div class="sphere-core">RMC</div>
-            <span class="node n1"></span>
-            <span class="node n2"></span>
-            <span class="node n3"></span>
-            <span class="node n4"></span>
-            <span class="node n5"></span>
-            <span class="node n6"></span>
+            <svg class="sphere-svg" viewBox="0 0 480 480">
+              <defs>
+                <radialGradient id="rmcHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#16d5e3" stop-opacity="0.20" />
+                  <stop offset="52%" stop-color="#4a7cff" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#4a7cff" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="rmcCoreFill" cx="50%" cy="42%" r="62%">
+                  <stop offset="0%" stop-color="#12406f" />
+                  <stop offset="100%" stop-color="#071b3a" />
+                </radialGradient>
+              </defs>
+
+              <circle class="s-halo" cx="240" cy="240" r="216" fill="url(#rmcHalo)" />
+
+              <!-- Orbits -->
+              <g class="orbit-ticks-wrap">
+                <circle class="ring-ticks" cx="240" cy="240" r="214" />
+              </g>
+              <g class="orbit-a">
+                <circle class="ring-line ring-a" cx="240" cy="240" r="186" pathLength="1" />
+              </g>
+              <g class="orbit-b">
+                <g transform="rotate(-28 240 240)">
+                  <ellipse class="ring-line ring-b" cx="240" cy="240" rx="186" ry="64" pathLength="1" />
+                </g>
+              </g>
+              <g class="orbit-c">
+                <g transform="rotate(58 240 240)">
+                  <ellipse class="ring-line ring-c" cx="240" cy="240" rx="186" ry="104" pathLength="1" />
+                </g>
+              </g>
+
+              <!-- Collaboration links between research nodes -->
+              <path class="link link-long" pathLength="1" style="--i: 0" d="M359.5 97.5 Q252 235 102.7 261.8" />
+              <path class="link" pathLength="1" style="--i: 1" d="M414.7 303.6 Q357 256 377.3 218.2" />
+              <path class="link" pathLength="1" style="--i: 2" d="M176.4 65.3 Q176 110 142.6 102.3" />
+              <path class="link" pathLength="1" style="--i: 3" d="M120.5 382.5 Q190 372 242.2 408.7" />
+
+              <!-- Links back to the centre -->
+              <path class="spoke" pathLength="1" style="--i: 0" d="M240 240L176.4 65.3" />
+              <path class="spoke" pathLength="1" style="--i: 1" d="M240 240L414.7 303.6" />
+              <path class="spoke" pathLength="1" style="--i: 2" d="M240 240L102.7 261.8" />
+              <path class="spoke" pathLength="1" style="--i: 3" d="M240 240L242.2 408.7" />
+
+              <!-- RMC core -->
+              <circle class="core-halo" cx="240" cy="240" r="94" fill="url(#rmcHalo)" />
+              <circle class="core-disc" cx="240" cy="240" r="52" fill="url(#rmcCoreFill)" />
+              <text class="core-mark" x="240" y="249" text-anchor="middle">RMC</text>
+
+              <!-- Research nodes -->
+              <g class="nodes">
+                <g class="node" style="--d: 0.75s"><circle class="node-halo" cx="414.7" cy="303.6" r="14" /><circle class="node-dot" cx="414.7" cy="303.6" r="5" /></g>
+                <g class="node node--red" style="--d: 0.87s"><circle class="node-halo" cx="359.5" cy="97.5" r="14" /><circle class="node-dot" cx="359.5" cy="97.5" r="5" /></g>
+                <g class="node node--blue" style="--d: 0.99s"><circle class="node-halo" cx="176.4" cy="65.3" r="14" /><circle class="node-dot" cx="176.4" cy="65.3" r="5" /></g>
+                <g class="node" style="--d: 1.11s"><circle class="node-halo" cx="120.5" cy="382.5" r="14" /><circle class="node-dot" cx="120.5" cy="382.5" r="5" /></g>
+                <g class="node" style="--d: 1.23s"><circle class="node-halo" cx="377.3" cy="218.2" r="14" /><circle class="node-dot" cx="377.3" cy="218.2" r="5" /></g>
+                <g class="node node--purple" style="--d: 1.35s"><circle class="node-halo" cx="102.7" cy="261.8" r="14" /><circle class="node-dot" cx="102.7" cy="261.8" r="5" /></g>
+                <g class="node" style="--d: 1.47s"><circle class="node-halo" cx="242.2" cy="408.7" r="14" /><circle class="node-dot" cx="242.2" cy="408.7" r="5" /></g>
+                <g class="node node--red" style="--d: 1.59s"><circle class="node-halo" cx="142.6" cy="102.3" r="14" /><circle class="node-dot" cx="142.6" cy="102.3" r="5" /></g>
+              </g>
+
+              <!-- Signals: knowledge travelling the network -->
+              <g class="signal signal-a">
+                <circle class="signal-halo" cx="426" cy="240" r="10" />
+                <circle class="signal-dot" cx="426" cy="240" r="3.5" />
+              </g>
+              <g class="signal signal-b">
+                <circle class="signal-halo" cx="454" cy="240" r="9" />
+                <circle class="signal-dot" cx="454" cy="240" r="3" />
+              </g>
+            </svg>
           </div>
         </div>
       </div>
