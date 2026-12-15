@@ -1,6 +1,33 @@
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Data store for each button ID containing unique table project records
   const grantTableData = {
+    'btn-2026': {
+      year: '2026 External Grants',
+      projects: [
+        {
+          no: 1,
+          leader: 'Dr. Fazlina Mustaffa',
+          faculty: 'Faculty of Pharmacy',
+          title: 'Monitoring Bacterial and Fungal Community and Soild Physico-chemistry Profile from Carcass Decomposition Process in Tropical Climate Urban and Natural Settings',
+          grantName: 'GET',
+          sponsor: 'Ministry of Education',
+          category: 'GET 2026 - PHASE 1',
+          amount: '122,691.00',
+          status: 'Active'
+        },
+        {
+          no: 2,
+          leader: 'Dr. Sumitra Sivaprakasam',
+          faculty: 'Centre of Excellence for Omics-Driven Computational Biodiscovery (COMBio)',
+          title: 'Genomic-Guided Bacillus Biofertilizer Consortium with Seed Coating Technology for Sustainable Rice Productivity in Malaysia',
+          grantName: 'GET',
+          sponsor: 'Ministry of Education',
+          category: 'GET 2026 - PHASE 2',
+          amount: '150,800.00',
+          status: 'Active'
+        }
+      ]
+    },
     'btn-2025': {
       year: '2025 External Grants',
       projects: [
